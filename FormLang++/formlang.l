@@ -13,11 +13,13 @@
 "checkbox"       { return CHECKBOX; }
 "submit"         { return SUBMIT; }
 "required"       { return REQUIRED; }
-"min="           { return MIN; }
-"max="           { return MAX; }
+"min="        { return MIN; }
+"max="        { return MAX; }
+
 
 \"[^\"]+\"       {
-                    yylval.str = strdup(yytext);
+                    yylval.str = strdup(yytext + 1);
+                    yylval.str[strlen(yylval.str) - 1] = '\0';
                     return STRING;
                  }
 
@@ -35,7 +37,7 @@
 "}"              { return RBRACE; }
 ";"              { return SEMICOLON; }
 [ \t\r\n]+       { /* skip whitespace */ }
-.                { /* ignore unrecognized characters */ }
+.                { return yytext[0]; }
 
 %%
 

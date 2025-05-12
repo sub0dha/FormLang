@@ -5,12 +5,11 @@
 
 void yyerror(const char *s);
 int yylex();
-
 %}
 
 %union {
-    char* str;
-    int num;
+    char* str;  // To store string values for labels, identifiers, etc.
+    int num;    // To store numeric values (like MIN, MAX)
 }
 
 %token <str> STRING IDENTIFIER
@@ -19,72 +18,78 @@ int yylex();
 %token REQUIRED MIN MAX
 %token LBRACE RBRACE SEMICOLON
 
+%type <str> form fields field constraints constraint
+
 %%
 
 form     : FORM STRING LBRACE fields RBRACE {
               printf("<form>\n");
-              printf("<!-- Form: %s -->\n", $2);
-              printf("%s", $4);
+              printf("<!-- Form: %s -->\n", $2);  // $2 is STRING
+              printf("%s", $4);  // $4 is fields (str)
               printf("</form>\n");
           };
 
 fields   : fields field {
-              char* result = malloc(strlen($1) + strlen($2) + 1);
+              char* result = malloc(strlen($1) + strlen($2) + 1);  // $1 and $2 are strings
               strcpy(result, $1); strcat(result, $2);
-              $$ = result;
+              $$ = result;  // $$ is also a string
           }
          | /* empty */ { $$ = strdup(""); };
 
 field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label>%s</label>\n", $2);
-              printf("<input type=\"text\" name=\"%s\" %s>\n", $3, $4);
-              $$ = strdup("");
+              printf("<label for=\"%s\">%s</label>\n", $3, $2);
+              printf("<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
+              $$ = strdup("");  // $$ is a string (empty)
           }
          | EMAIL STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label>%s</label>\n", $2);
-              printf("<input type=\"email\" name=\"%s\" %s>\n", $3, $4);
-              $$ = strdup("");
+              printf("<label for=\"%s\">%s</label>\n", $3, $2);
+              printf("<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);  // $3 is IDENTIFIER, $4 is constraints (str)
+              $$ = strdup("");  // $$ is a string (empty)
           }
          | PASSWORD STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label>%s</label>\n", $2);
-              printf("<input type=\"password\" name=\"%s\" %s>\n", $3, $4);
-              $$ = strdup("");
+              printf("<label for=\"%s\">%s</label>\n", $3, $2);
+              printf("<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
+              $$ = strdup("");  // $$ is a string (empty)
           }
          | NUMBER STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label>%s</label>\n", $2);
-              printf("<input type=\"number\" name=\"%s\" %s>\n", $3, $4);
-              $$ = strdup("");
+              printf("<label for=\"%s\">%s</label>\n", $3, $2);
+              printf("<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
+              $$ = strdup("");  // $$ is a string (empty)
           }
          | CHECKBOX STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n", $3, $4, $2);
-              $$ = strdup("");
+              printf("<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n", $3, $4, $2);  // $3 is IDENTIFIER, $4 is constraints (str), $2 is STRING
+              $$ = strdup("");  // $$ is a string (empty)
           }
          | SUBMIT STRING SEMICOLON {
-              printf("<button type=\"submit\">%s</button>\n", $2);
-              $$ = strdup("");
+              printf("<button type=\"submit\">%s</button>\n", $2);  // $2 is STRING
+              $$ = strdup("");  // $$ is a string (empty)
           };
 
 constraints : constraint constraints {
-                char* result = malloc(strlen($1) + strlen($2) + 2);
+                char* result = malloc(strlen($1) + strlen($2) + 2);  // $1 and $2 are strings
                 strcpy(result, $1); strcat(result, " "); strcat(result, $2);
-                $$ = result;
+                $$ = result;  // $$ is a string
              }
             | /* empty */ { $$ = strdup(""); };
 
-constraint  : REQUIRED     { $$ = strdup("required"); }
+constraint  : REQUIRED     { $$ = strdup("required"); }  // $$ is a string
             | MIN NUMBER_VAL {
                 char buffer[32];
-                sprintf(buffer, "min=\"%d\"", $2);
-                $$ = strdup(buffer);
+                sprintf(buffer, "min=\"%d\"", $2);  // $2 is NUM (NUMBER_VAL)
+                $$ = strdup(buffer);  // $$ is a string
               }
             | MAX NUMBER_VAL {
                 char buffer[32];
-                sprintf(buffer, "max=\"%d\"", $2);
-                $$ = strdup(buffer);
+                sprintf(buffer, "max=\"%d\"", $2);  // $2 is NUM (NUMBER_VAL)
+                $$ = strdup(buffer);  // $$ is a string
               };
 
 %%
 
 void yyerror(const char *s) {
     fprintf(stderr, "Parse error: %s\n", s);
+}
+
+int main() {
+    return yyparse();
 }

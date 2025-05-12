@@ -1,0 +1,8 @@
+form "Registration" {
+    text "Full Name" name required;
+    email "Email Address" emailField required;
+    password "Password" pwd required;
+    number "Age" age min=18 max=100;
+    checkbox "Accept Terms" terms required;
+    submit "Register";
+}
