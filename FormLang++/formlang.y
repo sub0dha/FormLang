@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern int yycolumn;
+
 void yyerror(const char *s);
 int yylex();
 %}
@@ -60,9 +62,13 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
               printf("<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n", $3, $4, $2);  // $3 is IDENTIFIER, $4 is constraints (str), $2 is STRING
               $$ = strdup("");  // $$ is a string (empty)
           }
-         | SUBMIT STRING SEMICOLON {
-              printf("<button type=\"submit\">%s</button>\n", $2);  // $2 is STRING
-              $$ = strdup("");  // $$ is a string (empty)
+          | SUBMIT STRING SEMICOLON {
+            printf("<button type=\"submit\">%s</button>\n", $2);
+            $$ = strdup("");
+        }
+         | SUBMIT STRING IDENTIFIER constraints SEMICOLON {
+                printf("<button type=\"submit\" name=\"%s\" %s>%s</button>\n", $3, $4, $2);
+                $$ = strdup("");  // $$ is a string (empty)
           };
 
 constraints : constraint constraints {
@@ -87,8 +93,11 @@ constraint  : REQUIRED     { $$ = strdup("required"); }  // $$ is a string
 %%
 
 void yyerror(const char *s) {
-    fprintf(stderr, "Parse error: %s\n", s);
+    extern int yylineno;
+    extern char *yytext;
+    fprintf(stderr, "Syntax error at line %d, column %d: : %s near '%s'\n", yylineno, yycolumn - strlen(yytext), s, yytext);
 }
+
 
 int main() {
     return yyparse();

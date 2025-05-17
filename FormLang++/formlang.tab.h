@@ -64,7 +64,7 @@ typedef union YYSTYPE
 {
 
 /* Line 1685 of yacc.c  */
-#line 10 "formlang.y"
+#line 12 "formlang.y"
 
     char* str;  // To store string values for labels, identifiers, etc.
     int num;    // To store numeric values (like MIN, MAX)

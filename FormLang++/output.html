@@ -1,13 +1,32 @@
-<label for="name">Full Name</label>
-<input type="text" id="name" name="name" required >
-<label for="emailField">Email Address</label>
-<input type="email" id="emailField" name="emailField" required >
-<label for="pwd">Password</label>
-<input type="password" id="pwd" name="pwd" required >
-<label for="age">Age</label>
-<input type="number" id="age" name="age" min="18" max="100" >
-<label><input type="checkbox" name="terms" required > Accept Terms</label>
-<button type="submit">Register</button>
+<label for="legal_name">Full Legal Name</label>
+<input type="text" id="legal_name" name="legal_name" required >
+<label for="nickname">Preferred Nickname</label>
+<input type="text" id="nickname" name="nickname" >
+<label for="primary_email">Primary Email</label>
+<input type="email" id="primary_email" name="primary_email" required >
+<label for="secondary_email">Secondary Email</label>
+<input type="email" id="secondary_email" name="secondary_email" >
+<label for="pwd">Account Password</label>
+<input type="password" id="pwd" name="pwd" required min="12" >
+<label for="hint_password">Password Hint</label>
+<input type="password" id="hint_password" name="hint_password" >
+<label for="user_age">Age</label>
+<input type="number" id="user_age" name="user_age" min="13" max="120" required >
+<label for="height_cm">Height (cm)</label>
+<input type="number" id="height_cm" name="height_cm" min="50" max="250" >
+<label for="weight_kg">Weight (kg)</label>
+<input type="number" id="weight_kg" name="weight_kg" min="30" >
+<label><input type="checkbox" name="enable_2fa" required > Enable Two-Factor Auth</label>
+<label><input type="checkbox" name="newsletter" > Subscribe to Newsletter</label>
+<label><input type="checkbox" name="cookies" > Accept Cookies</label>
+<label for="special_chars">Special Characters: !@#$%^&*()</label>
+<input type="text" id="special_chars" name="special_chars" >
+<label for="big_num">Large Number Test</label>
+<input type="number" id="big_num" name="big_num" max="1410065407" >
+<label for="very_long_email_field_name">Long Email Test</label>
+<input type="email" id="very_long_email_field_name" name="very_long_email_field_name" required >
+<button type="submit">Save Draft</button>
+<button type="submit" name="final_submit" required >Final Submission</button>
 <form>
-<!-- Form: Registration -->
+<!-- Form: Advanced User Profile -->
 </form>

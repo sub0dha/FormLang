@@ -169,7 +169,20 @@ extern FILE *yyin, *yyout;
 #define EOB_ACT_END_OF_FILE 1
 #define EOB_ACT_LAST_MATCH 2
 
-    #define YY_LESS_LINENO(n)
+    /* Note: We specifically omit the test for yy_rule_can_match_eol because it requires
+     *       access to the local variable yy_act. Since yyless() is a macro, it would break
+     *       existing scanners that call yyless() from OUTSIDE yylex. 
+     *       One obvious solution it to make yy_act a global. I tried that, and saw
+     *       a 5% performance hit in a non-yylineno scanner, because yy_act is
+     *       normally declared as a register variable-- so it is not worth it.
+     */
+    #define  YY_LESS_LINENO(n) \
+            do { \
+                int yyl;\
+                for ( yyl = n; yyl < yyleng; ++yyl )\
+                    if ( yytext[yyl] == '\n' )\
+                        --yylineno;\
+            }while(0)
     
 /* Return all but the first "n" matched characters back to the input stream. */
 #define yyless(n) \
@@ -368,8 +381,8 @@ static void yy_fatal_error (yyconst char msg[]  );
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
 
-#define YY_NUM_RULES 19
-#define YY_END_OF_BUFFER 20
+#define YY_NUM_RULES 26
+#define YY_END_OF_BUFFER 27
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -377,34 +390,35 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static yyconst flex_int16_t yy_accept[75] =
+static yyconst flex_int16_t yy_accept[90] =
     {   0,
-        0,    0,   20,   18,   17,   17,   18,   12,   16,   13,
-       13,   13,   13,   13,   13,   13,   13,   13,   13,   14,
-       15,   17,    0,   12,   13,   13,   13,   13,   13,   13,
-       13,   13,   13,   13,   13,   11,   13,   13,   13,   13,
-       13,   13,   13,   13,   13,   13,   13,   13,    1,   10,
-        9,   13,   13,   13,   13,    2,   13,    3,   13,   13,
-       13,   13,   13,    5,   13,   13,    7,   13,   13,   13,
-        6,    4,    8,    0
+        0,    0,    0,    0,   27,   25,   17,   18,   18,   25,
+       25,   12,   16,   13,   13,   13,   13,   13,   13,   13,
+       13,   13,   13,   14,   15,   23,   22,   22,   23,   17,
+       18,    0,   19,   24,   12,   13,   13,   13,   13,   13,
+       13,   13,   13,   13,   13,   13,   21,   20,   11,   13,
+       13,   13,   13,   13,   13,   13,   13,   13,   13,   13,
+       13,    1,   10,    9,   13,   13,   13,   13,    2,   13,
+        3,   10,    9,   13,   13,   13,   13,   13,    5,   13,
+       13,    7,   13,   13,   13,    6,    4,    8,    0
     } ;
 
 static yyconst flex_int32_t yy_ec[256] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    2,    3,
-        1,    1,    2,    1,    1,    1,    1,    1,    1,    1,
+        1,    1,    4,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    2,    1,    4,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    1,    5,    5,    5,
-        5,    5,    5,    5,    5,    5,    5,    1,    6,    1,
-        7,    1,    1,    1,    8,    8,    8,    8,    8,    8,
-        8,    8,    8,    8,    8,    8,    8,    8,    8,    8,
-        8,    8,    8,    8,    8,    8,    8,    8,    8,    8,
-        1,    1,    1,    1,    8,    1,    9,   10,   11,   12,
+        1,    2,    1,    5,    1,    1,    1,    1,    1,    1,
+        1,    6,    1,    1,    1,    1,    7,    8,    8,    8,
+        8,    8,    8,    8,    8,    8,    8,    1,    9,    1,
+       10,    1,    1,    1,   11,   11,   11,   11,   11,   11,
+       11,   11,   11,   11,   11,   11,   11,   11,   11,   11,
+       11,   11,   11,   11,   11,   11,   11,   11,   11,   11,
+        1,    1,    1,    1,   11,    1,   12,   13,   14,   15,
 
-       13,   14,    8,   15,   16,    8,   17,   18,   19,   20,
-       21,   22,   23,   24,   25,   26,   27,    8,   28,   29,
-        8,    8,   30,    1,   31,    1,    1,    1,    1,    1,
+       16,   17,   11,   18,   19,   11,   20,   21,   22,   23,
+       24,   25,   26,   27,   28,   29,   30,   11,   31,   32,
+       11,   11,   33,    1,   34,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -421,73 +435,89 @@ static yyconst flex_int32_t yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static yyconst flex_int32_t yy_meta[32] =
+static yyconst flex_int32_t yy_meta[35] =
     {   0,
-        1,    1,    1,    2,    3,    1,    1,    3,    3,    3,
+        1,    1,    1,    1,    2,    1,    1,    3,    1,    1,
         3,    3,    3,    3,    3,    3,    3,    3,    3,    3,
-        3,    3,    3,    3,    3,    3,    3,    3,    3,    1,
-        1
+        3,    3,    3,    3,    3,    3,    3,    3,    3,    3,
+        3,    3,    1,    1
     } ;
 
-static yyconst flex_int16_t yy_base[77] =
+static yyconst flex_int16_t yy_base[93] =
     {   0,
-        0,    0,   91,   92,   30,   32,    0,   85,   92,    0,
-       74,   69,   66,   27,   59,   76,   71,   56,   69,   92,
-       92,   35,   77,   75,    0,   66,   69,   53,   47,   55,
-       55,   48,   49,   61,   41,   92,   58,   52,   48,   59,
-       58,   54,   38,   35,   42,   34,   42,   40,    0,   92,
-       92,   44,   28,   39,   38,    0,   43,    0,   28,   30,
-       26,   23,   27,    0,   23,   32,    0,   13,   29,   28,
-        0,    0,    0,   92,   43,   36
+        0,    0,   32,   36,  113,  114,  110,   40,   42,    0,
+       41,  103,  114,    0,   92,   87,   84,   37,   77,   94,
+       89,   74,   87,  114,  114,  114,  114,   99,   94,   98,
+       47,   94,  114,  114,   90,    0,   81,   84,   68,   62,
+       70,   70,   63,   64,   76,   56,  114,  114,  114,   73,
+       67,   63,   74,   73,   69,   53,   50,   57,   49,   57,
+       55,    0,   73,   72,   57,   41,   52,   51,    0,   56,
+        0,   66,   65,   39,   41,   37,   34,   37,    0,   28,
+       38,    0,   21,   37,   26,    0,    0,    0,  114,   56,
+       59,   34
+
     } ;
 
-static yyconst flex_int16_t yy_def[77] =
+static yyconst flex_int16_t yy_def[93] =
     {   0,
-       74,    1,   74,   74,   74,   74,   75,   74,   74,   76,
-       76,   76,   76,   76,   76,   76,   76,   76,   76,   74,
-       74,   74,   75,   74,   76,   76,   76,   76,   76,   76,
-       76,   76,   76,   76,   76,   74,   76,   76,   76,   76,
-       76,   76,   76,   76,   76,   76,   76,   76,   76,   74,
-       74,   76,   76,   76,   76,   76,   76,   76,   76,   76,
-       76,   76,   76,   76,   76,   76,   76,   76,   76,   76,
-       76,   76,   76,    0,   74,   74
+       89,    1,   90,   90,   89,   89,   89,   89,   89,   91,
+       89,   89,   89,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   89,   89,   89,   89,   89,   89,   89,
+       89,   91,   89,   89,   89,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   89,   89,   89,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   89,   89,   92,   92,   92,   92,   92,   92,
+       92,   89,   89,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,    0,   89,
+       89,   89
+
     } ;
 
-static yyconst flex_int16_t yy_nxt[124] =
+static yyconst flex_int16_t yy_nxt[149] =
     {   0,
-        4,    5,    6,    7,    8,    9,    4,   10,   10,   10,
-       11,   10,   12,   13,   10,   10,   10,   10,   14,   15,
-       10,   16,   10,   17,   18,   19,   10,   10,   10,   20,
-       21,   22,   22,   22,   22,   29,   22,   22,   25,   73,
-       72,   71,   30,   23,   70,   23,   69,   68,   67,   66,
-       65,   64,   63,   62,   61,   60,   59,   58,   57,   56,
-       55,   54,   53,   52,   51,   50,   49,   48,   47,   46,
-       45,   44,   43,   42,   41,   40,   39,   38,   37,   24,
-       36,   35,   34,   33,   32,   31,   28,   27,   26,   24,
-       74,    3,   74,   74,   74,   74,   74,   74,   74,   74,
+        6,    7,    8,    9,   10,    6,   11,   12,   13,    6,
+       14,   14,   14,   15,   14,   16,   17,   14,   14,   14,
+       14,   18,   19,   14,   20,   14,   21,   22,   23,   14,
+       14,   14,   24,   25,   27,   28,   36,   29,   27,   28,
+       88,   29,   31,   31,   31,   31,   33,   34,   40,   31,
+       31,   87,   86,   85,   84,   41,   26,   26,   26,   32,
+       83,   32,   82,   81,   80,   79,   73,   72,   78,   77,
+       76,   75,   74,   73,   72,   71,   70,   69,   68,   67,
+       66,   65,   64,   63,   62,   61,   60,   59,   58,   57,
+       56,   55,   54,   53,   52,   51,   50,   35,   49,   30,
 
-       74,   74,   74,   74,   74,   74,   74,   74,   74,   74,
-       74,   74,   74,   74,   74,   74,   74,   74,   74,   74,
-       74,   74,   74
+       48,   47,   46,   45,   44,   43,   42,   39,   38,   37,
+       35,   30,   89,    5,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89
     } ;
 
-static yyconst flex_int16_t yy_chk[124] =
+static yyconst flex_int16_t yy_chk[149] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    5,    5,    6,    6,   14,   22,   22,   76,   70,
-       69,   68,   14,   75,   66,   75,   65,   63,   62,   61,
-       60,   59,   57,   55,   54,   53,   52,   48,   47,   46,
-       45,   44,   43,   42,   41,   40,   39,   38,   37,   35,
-       34,   33,   32,   31,   30,   29,   28,   27,   26,   24,
-       23,   19,   18,   17,   16,   15,   13,   12,   11,    8,
-        3,   74,   74,   74,   74,   74,   74,   74,   74,   74,
+        1,    1,    1,    1,    3,    3,   92,    3,    4,    4,
+       85,    4,    8,    8,    9,    9,   11,   11,   18,   31,
+       31,   84,   83,   81,   80,   18,   90,   90,   90,   91,
+       78,   91,   77,   76,   75,   74,   73,   72,   70,   68,
+       67,   66,   65,   64,   63,   61,   60,   59,   58,   57,
+       56,   55,   54,   53,   52,   51,   50,   46,   45,   44,
+       43,   42,   41,   40,   39,   38,   37,   35,   32,   30,
 
-       74,   74,   74,   74,   74,   74,   74,   74,   74,   74,
-       74,   74,   74,   74,   74,   74,   74,   74,   74,   74,
-       74,   74,   74
+       29,   28,   23,   22,   21,   20,   19,   17,   16,   15,
+       12,    7,    5,   89,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89,   89,   89,
+       89,   89,   89,   89,   89,   89,   89,   89
     } ;
+
+/* Table of booleans, true if rule could match eol. */
+static yyconst flex_int32_t yy_rule_can_match_eol[27] =
+    {   0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 
+    0, 1, 1, 0, 0, 0, 0,     };
 
 static yy_state_type yy_last_accepting_state;
 static char *yy_last_accepting_cpos;
@@ -507,9 +537,13 @@ char *yytext;
 #line 2 "formlang.l"
 #include "formlang.tab.h"
 #include <string.h>
-#line 511 "lex.yy.c"
+
+int yycolumn = 1;
+
+#line 544 "lex.yy.c"
 
 #define INITIAL 0
+#define COMMENT 1
 
 #ifndef YY_NO_UNISTD_H
 /* Special case for "unistd.h", since it is non-ANSI. We include it way
@@ -694,10 +728,10 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
     
-#line 6 "formlang.l"
+#line 12 "formlang.l"
 
 
-#line 701 "lex.yy.c"
+#line 735 "lex.yy.c"
 
 	if ( !(yy_init) )
 		{
@@ -750,13 +784,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 75 )
+				if ( yy_current_state >= 90 )
 					yy_c = yy_meta[(unsigned int) yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 92 );
+		while ( yy_base[yy_current_state] != 114 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -768,6 +802,16 @@ yy_find_action:
 			}
 
 		YY_DO_BEFORE_ACTION;
+
+		if ( yy_act != YY_END_OF_BUFFER && yy_rule_can_match_eol[yy_act] )
+			{
+			int yyl;
+			for ( yyl = 0; yyl < yyleng; ++yyl )
+				if ( yytext[yyl] == '\n' )
+					   
+    yylineno++;
+;
+			}
 
 do_action:	/* This label is used only to access EOF actions. */
 
@@ -782,113 +826,171 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 8 "formlang.l"
-{ return FORM; }
+#line 14 "formlang.l"
+{yycolumn += yyleng; return FORM; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 9 "formlang.l"
-{ return TEXT; }
+#line 15 "formlang.l"
+{yycolumn += yyleng; return TEXT; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 10 "formlang.l"
-{ return EMAIL; }
+#line 16 "formlang.l"
+{yycolumn += yyleng; return EMAIL; }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 11 "formlang.l"
-{ return PASSWORD; }
+#line 17 "formlang.l"
+{yycolumn += yyleng; return PASSWORD; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 12 "formlang.l"
-{ return NUMBER; }
+#line 18 "formlang.l"
+{yycolumn += yyleng; return NUMBER; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 13 "formlang.l"
-{ return CHECKBOX; }
+#line 19 "formlang.l"
+{yycolumn += yyleng; return CHECKBOX; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 14 "formlang.l"
-{ return SUBMIT; }
+#line 20 "formlang.l"
+{yycolumn += yyleng; return SUBMIT; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 15 "formlang.l"
-{ return REQUIRED; }
+#line 21 "formlang.l"
+{yycolumn += yyleng; return REQUIRED; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 16 "formlang.l"
-{ return MIN; }
+#line 22 "formlang.l"
+{ yycolumn += yyleng; return MIN; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 17 "formlang.l"
-{ return MAX; }
+#line 23 "formlang.l"
+{ yycolumn += yyleng; return MAX; }
 	YY_BREAK
 case 11:
 /* rule 11 can match eol */
 YY_RULE_SETUP
-#line 20 "formlang.l"
+#line 26 "formlang.l"
 {
-                    yylval.str = strdup(yytext + 1);
-                    yylval.str[strlen(yylval.str) - 1] = '\0';
-                    return STRING;
-                 }
+    yycolumn += yyleng;
+
+    // Safely extract the string without quotes
+    int len = yyleng - 2;  // remove the two quote characters
+    char* temp = (char*)malloc(len + 1);
+    strncpy(temp, yytext + 1, len);  // copy without first quote
+    temp[len] = '\0';  // null-terminate
+
+    yylval.str = temp;
+    return STRING;
+}
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 26 "formlang.l"
+#line 40 "formlang.l"
 {
+                    yycolumn += yyleng;
                     yylval.num = atoi(yytext);
                     return NUMBER_VAL;
                  }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 31 "formlang.l"
+#line 46 "formlang.l"
 {
+                    yycolumn += yyleng;
                     yylval.str = strdup(yytext);
                     return IDENTIFIER;
                  }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 36 "formlang.l"
-{ return LBRACE; }
+#line 52 "formlang.l"
+{ yycolumn += yyleng; return LBRACE; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 37 "formlang.l"
-{ return RBRACE; }
+#line 53 "formlang.l"
+{ yycolumn += yyleng; return RBRACE; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 38 "formlang.l"
-{ return SEMICOLON; }
+#line 54 "formlang.l"
+{ yycolumn += yyleng; return SEMICOLON; }
 	YY_BREAK
 case 17:
-/* rule 17 can match eol */
 YY_RULE_SETUP
-#line 39 "formlang.l"
-{ /* skip whitespace */ }
+#line 56 "formlang.l"
+{ yycolumn += yyleng; }  // skip whitespace and update column number
 	YY_BREAK
 case 18:
+/* rule 18 can match eol */
 YY_RULE_SETUP
-#line 40 "formlang.l"
-{ return yytext[0]; }
+#line 57 "formlang.l"
+{ yycolumn = 1; } // increment line, reset column on newline
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 42 "formlang.l"
+#line 59 "formlang.l"
+{ BEGIN(COMMENT); }  // Enter comment state
+	YY_BREAK
+case 20:
+YY_RULE_SETUP
+#line 60 "formlang.l"
+{ BEGIN(INITIAL); }
+	YY_BREAK
+case 21:
+/* rule 21 can match eol */
+YY_RULE_SETUP
+#line 61 "formlang.l"
+{ yycolumn = 1; } // Windows line ending
+	YY_BREAK
+case 22:
+/* rule 22 can match eol */
+YY_RULE_SETUP
+#line 62 "formlang.l"
+{ yycolumn = 1; } // Unix or old Mac line ending
+	YY_BREAK
+case 23:
+YY_RULE_SETUP
+#line 63 "formlang.l"
+{ yycolumn++; }               // Count characters in comments
+	YY_BREAK
+case 24:
+YY_RULE_SETUP
+#line 66 "formlang.l"
+{
+                    yycolumn += 2;
+                    int c;
+                    while ((c = input()) != '\n' && c != 0) yycolumn++;  // Read until newline or EOF
+                    if (c == '\n') {
+                        yycolumn = 1;
+                    }
+                }
+	YY_BREAK
+case 25:
+YY_RULE_SETUP
+#line 75 "formlang.l"
+{
+                    fprintf(stderr, "Unknown character '%s' at line %d, column %d\n", yytext, yylineno, yycolumn);
+                    yycolumn += yyleng;  // Update column number for unknown characters
+                    return yytext[0];
+                 }
+	YY_BREAK
+case 26:
+YY_RULE_SETUP
+#line 81 "formlang.l"
 ECHO;
 	YY_BREAK
-#line 891 "lex.yy.c"
+#line 992 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
+case YY_STATE_EOF(COMMENT):
 	yyterminate();
 
 	case YY_END_OF_BUFFER:
@@ -1179,7 +1281,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 75 )
+			if ( yy_current_state >= 90 )
 				yy_c = yy_meta[(unsigned int) yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
@@ -1207,11 +1309,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 75 )
+		if ( yy_current_state >= 90 )
 			yy_c = yy_meta[(unsigned int) yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
-	yy_is_jam = (yy_current_state == 74);
+	yy_is_jam = (yy_current_state == 89);
 
 	return yy_is_jam ? 0 : yy_current_state;
 }
@@ -1247,6 +1349,10 @@ static int yy_get_next_buffer (void)
 		}
 
 	*--yy_cp = (char) c;
+
+    if ( c == '\n' ){
+        --yylineno;
+    }
 
 	(yytext_ptr) = yy_bp;
 	(yy_hold_char) = *yy_cp;
@@ -1322,6 +1428,11 @@ static int yy_get_next_buffer (void)
 	c = *(unsigned char *) (yy_c_buf_p);	/* cast for 8-bit char's */
 	*(yy_c_buf_p) = '\0';	/* preserve yytext */
 	(yy_hold_char) = *++(yy_c_buf_p);
+
+	if ( c == '\n' )
+		   
+    yylineno++;
+;
 
 	return c;
 }
@@ -1793,6 +1904,9 @@ static int yy_init_globals (void)
      * This function is called from yylex_destroy(), so don't allocate here.
      */
 
+    /* We do not touch yylineno unless the option is enabled. */
+    yylineno =  1;
+    
     (yy_buffer_stack) = 0;
     (yy_buffer_stack_top) = 0;
     (yy_buffer_stack_max) = 0;
@@ -1885,7 +1999,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 42 "formlang.l"
+#line 81 "formlang.l"
 
 
 

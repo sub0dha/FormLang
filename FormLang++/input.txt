@@ -1,8 +1,30 @@
-form "Registration" {
-    text "Full Name" name required;
-    email "Email Address" emailField required;
-    password "Password" pwd required;
-    number "Age" age min=18 max=100;
-    checkbox "Accept Terms" terms required;
-    submit "Register";
+form "Advanced User Profile" {
+    /* Personal Info Section */
+    text "Full Legal Name" legal_name required;
+    text "Preferred Nickname" nickname;
+    email "Primary Email" primary_email required;
+    email "Secondary Email" secondary_email;
+
+    /* Security Section */
+    password "Account Password" pwd required min=12;
+    password "Password Hint" hint_password;
+
+    /* Demographic Info */
+    number "Age" user_age min=13 max=120 required;
+    number "Height (cm)" height_cm min=50 max=250;
+    number "Weight (kg)" weight_kg min=30;
+
+    /* Preferences */
+    checkbox "Enable Two-Factor Auth" enable_2fa required;
+    checkbox "Subscribe to Newsletter" newsletter;
+    checkbox "Accept Cookies" cookies;
+
+    /* Complex Inputs */
+    text "Special Characters: !@#$%^&*()" special_chars;
+    number "Large Number Test" big_num max=9999999999;
+    email "Long Email Test" very_long_email_field_name required;
+
+    /* Multiple Submits */
+    submit "Save Draft";
+    submit "Final Submission" final_submit required;
 }

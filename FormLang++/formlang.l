@@ -1,43 +1,82 @@
 %{
 #include "formlang.tab.h"
 #include <string.h>
+
+int yycolumn = 1;
 %}
+
+%option yylineno
+
+%x COMMENT
 
 %%
 
-"form"           { return FORM; }
-"text"           { return TEXT; }
-"email"          { return EMAIL; }
-"password"       { return PASSWORD; }
-"number"         { return NUMBER; }
-"checkbox"       { return CHECKBOX; }
-"submit"         { return SUBMIT; }
-"required"       { return REQUIRED; }
-"min="        { return MIN; }
-"max="        { return MAX; }
+"form"           {yycolumn += yyleng; return FORM; }
+"text"           {yycolumn += yyleng; return TEXT; }
+"email"          {yycolumn += yyleng; return EMAIL; }
+"password"       {yycolumn += yyleng; return PASSWORD; }
+"number"         {yycolumn += yyleng; return NUMBER; }
+"checkbox"       {yycolumn += yyleng; return CHECKBOX; }
+"submit"         {yycolumn += yyleng; return SUBMIT; }
+"required"       {yycolumn += yyleng; return REQUIRED; }
+"min="[ \t]*    { yycolumn += yyleng; return MIN; }
+"max="[ \t]*    { yycolumn += yyleng; return MAX; }
 
 
-\"[^\"]+\"       {
-                    yylval.str = strdup(yytext + 1);
-                    yylval.str[strlen(yylval.str) - 1] = '\0';
-                    return STRING;
-                 }
+\"[^\"]+\" {
+    yycolumn += yyleng;
+
+    // Safely extract the string without quotes
+    int len = yyleng - 2;  // remove the two quote characters
+    char* temp = (char*)malloc(len + 1);
+    strncpy(temp, yytext + 1, len);  // copy without first quote
+    temp[len] = '\0';  // null-terminate
+
+    yylval.str = temp;
+    return STRING;
+}
+
 
 [0-9]+           {
+                    yycolumn += yyleng;
                     yylval.num = atoi(yytext);
                     return NUMBER_VAL;
                  }
 
 [a-zA-Z_][a-zA-Z0-9_]* {
+                    yycolumn += yyleng;
                     yylval.str = strdup(yytext);
                     return IDENTIFIER;
                  }
 
-"{"              { return LBRACE; }
-"}"              { return RBRACE; }
-";"              { return SEMICOLON; }
-[ \t\r\n]+       { /* skip whitespace */ }
-.                { return yytext[0]; }
+"{"              { yycolumn += yyleng; return LBRACE; }
+"}"              { yycolumn += yyleng; return RBRACE; }
+";"              { yycolumn += yyleng; return SEMICOLON; }
+
+[ \t]+           { yycolumn += yyleng; }  // skip whitespace and update column number
+[\r\n]+          { yycolumn = 1; } // increment line, reset column on newline
+
+"/*"            { BEGIN(COMMENT); }  // Enter comment state
+<COMMENT>"*/"            { BEGIN(INITIAL); }
+<COMMENT>\r\n            { yycolumn = 1; } // Windows line ending
+<COMMENT>\n|\r           { yycolumn = 1; } // Unix or old Mac line ending
+<COMMENT>.               { yycolumn++; }               // Count characters in comments
+
+
+"//"            {
+                    yycolumn += 2;
+                    int c;
+                    while ((c = input()) != '\n' && c != 0) yycolumn++;  // Read until newline or EOF
+                    if (c == '\n') {
+                        yycolumn = 1;
+                    }
+                }
+
+.                {
+                    fprintf(stderr, "Unknown character '%s' at line %d, column %d\n", yytext, yylineno, yycolumn);
+                    yycolumn += yyleng;  // Update column number for unknown characters
+                    return yytext[0];
+                 }
 
 %%
 
