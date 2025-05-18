@@ -25,10 +25,11 @@ int yylex();
 %%
 
 form     : FORM STRING LBRACE fields RBRACE {
-              printf("<form>\n");
-              printf("<!-- Form: %s -->\n", $2);  // $2 is STRING
-              printf("%s", $4);  // $4 is fields (str)
-              printf("</form>\n");
+                printf("<form>\n");
+                printf("<!-- Form: %s -->\n", $2);  // $2 is STRING
+                printf("%s", $4);  // $4 is fields (str)
+                printf("</form>\n");
+                free($2); free($4);
           };
 
 fields   : fields field {
@@ -39,36 +40,56 @@ fields   : fields field {
          | /* empty */ { $$ = strdup(""); };
 
 field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label for=\"%s\">%s</label>\n", $3, $2);
-              printf("<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
-              $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n",
+                    $3, $2, $3, $3, $4);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           }
+
          | EMAIL STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label for=\"%s\">%s</label>\n", $3, $2);
-              printf("<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);  // $3 is IDENTIFIER, $4 is constraints (str)
-              $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n",
+                    $3, $2, $3, $3, $4);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           }
          | PASSWORD STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label for=\"%s\">%s</label>\n", $3, $2);
-              printf("<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
-              $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n",
+                    $3, $2, $3, $3, $4);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           }
          | NUMBER STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label for=\"%s\">%s</label>\n", $3, $2);
-              printf("<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n", $3, $3, $4);
-              $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n",
+                    $3, $2, $3, $3, $4);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           }
          | CHECKBOX STRING IDENTIFIER constraints SEMICOLON {
-              printf("<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n", $3, $4, $2);  // $3 is IDENTIFIER, $4 is constraints (str), $2 is STRING
-              $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n",
+                    $3, $4, $2);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           }
-          | SUBMIT STRING SEMICOLON {
-            printf("<button type=\"submit\">%s</button>\n", $2);
-            $$ = strdup("");
-        }
+         | SUBMIT STRING SEMICOLON {
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<button type=\"submit\">%s</button>\n", $2);
+                $$ = strdup(buf);
+          }
          | SUBMIT STRING IDENTIFIER constraints SEMICOLON {
-                printf("<button type=\"submit\" name=\"%s\" %s>%s</button>\n", $3, $4, $2);
-                $$ = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<button type=\"submit\" name=\"%s\" %s>%s</button>\n", $3, $4, $2);
+                $$ = strdup(buf);  // $$ is a string containing the HTML
           };
 
 constraints : constraint constraints {

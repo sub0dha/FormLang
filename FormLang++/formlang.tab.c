@@ -443,8 +443,8 @@ static const yytype_int8 yyrhs[] =
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    27,    27,    34,    39,    41,    46,    51,    56,    61,
-      65,    69,    74,    79,    81,    82,    87
+       0,    27,    27,    35,    40,    42,    51,    59,    67,    75,
+      82,    88,    95,   100,   102,   103,   108
 };
 #endif
 
@@ -1378,17 +1378,18 @@ yyreduce:
 /* Line 1464 of yacc.c  */
 #line 27 "formlang.y"
     {
-              printf("<form>\n");
-              printf("<!-- Form: %s -->\n", (yyvsp[(2) - (5)].str));  // $2 is STRING
-              printf("%s", (yyvsp[(4) - (5)].str));  // $4 is fields (str)
-              printf("</form>\n");
+                printf("<form>\n");
+                printf("<!-- Form: %s -->\n", (yyvsp[(2) - (5)].str));  // $2 is STRING
+                printf("%s", (yyvsp[(4) - (5)].str));  // $4 is fields (str)
+                printf("</form>\n");
+                free((yyvsp[(2) - (5)].str)); free((yyvsp[(4) - (5)].str));
           ;}
     break;
 
   case 3:
 
 /* Line 1464 of yacc.c  */
-#line 34 "formlang.y"
+#line 35 "formlang.y"
     {
               char* result = malloc(strlen((yyvsp[(1) - (2)].str)) + strlen((yyvsp[(2) - (2)].str)) + 1);  // $1 and $2 are strings
               strcpy(result, (yyvsp[(1) - (2)].str)); strcat(result, (yyvsp[(2) - (2)].str));
@@ -1399,88 +1400,107 @@ yyreduce:
   case 4:
 
 /* Line 1464 of yacc.c  */
-#line 39 "formlang.y"
+#line 40 "formlang.y"
     { (yyval.str) = strdup(""); ;}
     break;
 
   case 5:
 
 /* Line 1464 of yacc.c  */
-#line 41 "formlang.y"
+#line 42 "formlang.y"
     {
-              printf("<label for=\"%s\">%s</label>\n", (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str));
-              printf("<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n", (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
-              (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n",
+                    (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 6:
 
 /* Line 1464 of yacc.c  */
-#line 46 "formlang.y"
+#line 51 "formlang.y"
     {
-              printf("<label for=\"%s\">%s</label>\n", (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str));
-              printf("<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n", (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));  // $3 is IDENTIFIER, $4 is constraints (str)
-              (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n",
+                    (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 7:
 
 /* Line 1464 of yacc.c  */
-#line 51 "formlang.y"
+#line 59 "formlang.y"
     {
-              printf("<label for=\"%s\">%s</label>\n", (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str));
-              printf("<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n", (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
-              (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n",
+                    (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 8:
 
 /* Line 1464 of yacc.c  */
-#line 56 "formlang.y"
+#line 67 "formlang.y"
     {
-              printf("<label for=\"%s\">%s</label>\n", (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str));
-              printf("<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n", (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
-              (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label for=\"%s\">%s</label>\n"
+                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n",
+                    (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 9:
 
 /* Line 1464 of yacc.c  */
-#line 61 "formlang.y"
+#line 75 "formlang.y"
     {
-              printf("<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n", (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));  // $3 is IDENTIFIER, $4 is constraints (str), $2 is STRING
-              (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n",
+                    (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 10:
 
 /* Line 1464 of yacc.c  */
-#line 65 "formlang.y"
+#line 82 "formlang.y"
     {
-            printf("<button type=\"submit\">%s</button>\n", (yyvsp[(2) - (3)].str));
-            (yyval.str) = strdup("");
-        ;}
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<button type=\"submit\">%s</button>\n", (yyvsp[(2) - (3)].str));
+                (yyval.str) = strdup(buf);
+          ;}
     break;
 
   case 11:
 
 /* Line 1464 of yacc.c  */
-#line 69 "formlang.y"
+#line 88 "formlang.y"
     {
-                printf("<button type=\"submit\" name=\"%s\" %s>%s</button>\n", (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
-                (yyval.str) = strdup("");  // $$ is a string (empty)
+                char buf[1024];
+                snprintf(buf, sizeof(buf),
+                    "<button type=\"submit\" name=\"%s\" %s>%s</button>\n", (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
+                (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
   case 12:
 
 /* Line 1464 of yacc.c  */
-#line 74 "formlang.y"
+#line 95 "formlang.y"
     {
                 char* result = malloc(strlen((yyvsp[(1) - (2)].str)) + strlen((yyvsp[(2) - (2)].str)) + 2);  // $1 and $2 are strings
                 strcpy(result, (yyvsp[(1) - (2)].str)); strcat(result, " "); strcat(result, (yyvsp[(2) - (2)].str));
@@ -1491,21 +1511,21 @@ yyreduce:
   case 13:
 
 /* Line 1464 of yacc.c  */
-#line 79 "formlang.y"
+#line 100 "formlang.y"
     { (yyval.str) = strdup(""); ;}
     break;
 
   case 14:
 
 /* Line 1464 of yacc.c  */
-#line 81 "formlang.y"
+#line 102 "formlang.y"
     { (yyval.str) = strdup("required"); ;}
     break;
 
   case 15:
 
 /* Line 1464 of yacc.c  */
-#line 82 "formlang.y"
+#line 103 "formlang.y"
     {
                 char buffer[32];
                 sprintf(buffer, "min=\"%d\"", (yyvsp[(2) - (2)].num));  // $2 is NUM (NUMBER_VAL)
@@ -1516,7 +1536,7 @@ yyreduce:
   case 16:
 
 /* Line 1464 of yacc.c  */
-#line 87 "formlang.y"
+#line 108 "formlang.y"
     {
                 char buffer[32];
                 sprintf(buffer, "max=\"%d\"", (yyvsp[(2) - (2)].num));  // $2 is NUM (NUMBER_VAL)
@@ -1527,7 +1547,7 @@ yyreduce:
 
 
 /* Line 1464 of yacc.c  */
-#line 1531 "formlang.tab.c"
+#line 1551 "formlang.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -1739,7 +1759,7 @@ yyreturn:
 
 
 /* Line 1684 of yacc.c  */
-#line 93 "formlang.y"
+#line 114 "formlang.y"
 
 
 void yyerror(const char *s) {
