@@ -16,7 +16,7 @@ int yylex();
 
 %token <str> STRING IDENTIFIER
 %token <num> NUMBER_VAL
-%token FORM TEXT EMAIL PASSWORD NUMBER CHECKBOX SUBMIT
+%token FORM TEXT EMAIL PASSWORD NUMBER CHECKBOX RADIO SUBMIT
 %token REQUIRED MIN MAX
 %token LBRACE RBRACE SEMICOLON
 
@@ -25,10 +25,13 @@ int yylex();
 %%
 
 form     : FORM STRING LBRACE fields RBRACE {
+                printf("<!DOCTYPE html>\n");
+                printf("<html>\n<head>\n<title>%s</title>\n</head>\n<body>\n", $2);
                 printf("<form>\n");
                 printf("<!-- Form: %s -->\n", $2);  // $2 is STRING
                 printf("%s", $4);  // $4 is fields (str)
                 printf("</form>\n");
+                printf("</body>\n</html>");
                 free($2); free($4);
           };
 
@@ -43,7 +46,7 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s><br>\n",
                     $3, $2, $3, $3, $4);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           }
@@ -52,7 +55,7 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s><br>\n",
                     $3, $2, $3, $3, $4);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           }
@@ -60,7 +63,7 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s><br>\n",
                     $3, $2, $3, $3, $4);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           }
@@ -68,17 +71,26 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s><br>\n",
                     $3, $2, $3, $3, $4);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           }
          | CHECKBOX STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
-                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n",
+                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label><br>\n",
                     $3, $4, $2);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           }
+
+         | RADIO STRING IDENTIFIER constraints SEMICOLON {
+            char buf[1024];
+            snprintf(buf, sizeof(buf),
+                "<label><input type=\"radio\" name=\"%s\" %s> %s</label><br>\n",
+                $3, $4, $2);
+            $$ = strdup(buf);
+         }
+
          | SUBMIT STRING SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
@@ -88,7 +100,7 @@ field    : TEXT STRING IDENTIFIER constraints SEMICOLON {
          | SUBMIT STRING IDENTIFIER constraints SEMICOLON {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
-                    "<button type=\"submit\" name=\"%s\" %s>%s</button>\n", $3, $4, $2);
+                    "<button type=\"submit\" name=\"%s\" %s>%s</button><br>\n", $3, $4, $2);
                 $$ = strdup(buf);  // $$ is a string containing the HTML
           };
 

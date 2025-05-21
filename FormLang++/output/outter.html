@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advanced User Profile</title>
+</head>
+<body>
+<form>
+<!-- Form: Advanced User Profile -->
+<label for="legal_name">Full Legal Name</label>
+<input type="text" id="legal_name" name="legal_name" required ><br>
+<label for="primary_email">Primary Email</label>
+<input type="email" id="primary_email" name="primary_email" required ><br>
+<label for="pwd">Account Password</label>
+<input type="password" id="pwd" name="pwd" required min="12" ><br>
+<label for="user_age">Age</label>
+<input type="number" id="user_age" name="user_age" min="13" max="120" required ><br>
+<label><input type="checkbox" name="accept_terms" required > Accept Terms</label><br>
+<label><input type="radio" name="gender" required > Male</label><br>
+<label><input type="radio" name="gender" required > Female</label><br>
+<button type="submit" name="register_btn" required >Register</button><br>
+</form>
+</body>
+</html>

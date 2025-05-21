@@ -17,6 +17,7 @@ int yycolumn = 1;
 "password"       {yycolumn += yyleng; return PASSWORD; }
 "number"         {yycolumn += yyleng; return NUMBER; }
 "checkbox"       {yycolumn += yyleng; return CHECKBOX; }
+"radio"          {yycolumn += yyleng; return RADIO; }
 "submit"         {yycolumn += yyleng; return SUBMIT; }
 "required"       {yycolumn += yyleng; return REQUIRED; }
 "min="[ \t]*    { yycolumn += yyleng; return MIN; }

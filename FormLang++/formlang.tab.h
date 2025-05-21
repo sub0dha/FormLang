@@ -47,13 +47,14 @@
      PASSWORD = 264,
      NUMBER = 265,
      CHECKBOX = 266,
-     SUBMIT = 267,
-     REQUIRED = 268,
-     MIN = 269,
-     MAX = 270,
-     LBRACE = 271,
-     RBRACE = 272,
-     SEMICOLON = 273
+     RADIO = 267,
+     SUBMIT = 268,
+     REQUIRED = 269,
+     MIN = 270,
+     MAX = 271,
+     LBRACE = 272,
+     RBRACE = 273,
+     SEMICOLON = 274
    };
 #endif
 
@@ -72,7 +73,7 @@ typedef union YYSTYPE
 
 
 /* Line 1685 of yacc.c  */
-#line 76 "formlang.tab.h"
+#line 77 "formlang.tab.h"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */

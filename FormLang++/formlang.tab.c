@@ -116,13 +116,14 @@ int yylex();
      PASSWORD = 264,
      NUMBER = 265,
      CHECKBOX = 266,
-     SUBMIT = 267,
-     REQUIRED = 268,
-     MIN = 269,
-     MAX = 270,
-     LBRACE = 271,
-     RBRACE = 272,
-     SEMICOLON = 273
+     RADIO = 267,
+     SUBMIT = 268,
+     REQUIRED = 269,
+     MIN = 270,
+     MAX = 271,
+     LBRACE = 272,
+     RBRACE = 273,
+     SEMICOLON = 274
    };
 #endif
 
@@ -141,7 +142,7 @@ typedef union YYSTYPE
 
 
 /* Line 214 of yacc.c  */
-#line 145 "formlang.tab.c"
+#line 146 "formlang.tab.c"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
@@ -153,7 +154,7 @@ typedef union YYSTYPE
 
 
 /* Line 264 of yacc.c  */
-#line 157 "formlang.tab.c"
+#line 158 "formlang.tab.c"
 
 #ifdef short
 # undef short
@@ -368,20 +369,20 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  4
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   52
+#define YYLAST   58
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  19
+#define YYNTOKENS  20
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  6
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  16
+#define YYNRULES  17
 /* YYNRULES -- Number of states.  */
-#define YYNSTATES  47
+#define YYNSTATES  52
 
 /* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
 #define YYUNDEFTOK  2
-#define YYMAXUTOK   273
+#define YYMAXUTOK   274
 
 #define YYTRANSLATE(YYX)						\
   ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
@@ -416,7 +417,7 @@ static const yytype_uint8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
-      15,    16,    17,    18
+      15,    16,    17,    18,    19
 };
 
 #if YYDEBUG
@@ -425,26 +426,27 @@ static const yytype_uint8 yytranslate[] =
 static const yytype_uint8 yyprhs[] =
 {
        0,     0,     3,     9,    12,    13,    19,    25,    31,    37,
-      43,    47,    53,    56,    57,    59,    62
+      43,    49,    53,    59,    62,    63,    65,    68
 };
 
 /* YYRHS -- A `-1'-separated list of the rules' RHS.  */
 static const yytype_int8 yyrhs[] =
 {
-      20,     0,    -1,     6,     3,    16,    21,    17,    -1,    21,
-      22,    -1,    -1,     7,     3,     4,    23,    18,    -1,     8,
-       3,     4,    23,    18,    -1,     9,     3,     4,    23,    18,
-      -1,    10,     3,     4,    23,    18,    -1,    11,     3,     4,
-      23,    18,    -1,    12,     3,    18,    -1,    12,     3,     4,
-      23,    18,    -1,    24,    23,    -1,    -1,    13,    -1,    14,
-       5,    -1,    15,     5,    -1
+      21,     0,    -1,     6,     3,    17,    22,    18,    -1,    22,
+      23,    -1,    -1,     7,     3,     4,    24,    19,    -1,     8,
+       3,     4,    24,    19,    -1,     9,     3,     4,    24,    19,
+      -1,    10,     3,     4,    24,    19,    -1,    11,     3,     4,
+      24,    19,    -1,    12,     3,     4,    24,    19,    -1,    13,
+       3,    19,    -1,    13,     3,     4,    24,    19,    -1,    25,
+      24,    -1,    -1,    14,    -1,    15,     5,    -1,    16,     5,
+      -1
 };
 
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    27,    27,    35,    40,    42,    51,    59,    67,    75,
-      82,    88,    95,   100,   102,   103,   108
+       0,    27,    27,    38,    43,    45,    54,    62,    70,    78,
+      86,    94,   100,   107,   112,   114,   115,   120
 };
 #endif
 
@@ -454,9 +456,9 @@ static const yytype_uint8 yyrline[] =
 static const char *const yytname[] =
 {
   "$end", "error", "$undefined", "STRING", "IDENTIFIER", "NUMBER_VAL",
-  "FORM", "TEXT", "EMAIL", "PASSWORD", "NUMBER", "CHECKBOX", "SUBMIT",
-  "REQUIRED", "MIN", "MAX", "LBRACE", "RBRACE", "SEMICOLON", "$accept",
-  "form", "fields", "field", "constraints", "constraint", 0
+  "FORM", "TEXT", "EMAIL", "PASSWORD", "NUMBER", "CHECKBOX", "RADIO",
+  "SUBMIT", "REQUIRED", "MIN", "MAX", "LBRACE", "RBRACE", "SEMICOLON",
+  "$accept", "form", "fields", "field", "constraints", "constraint", 0
 };
 #endif
 
@@ -466,22 +468,22 @@ static const char *const yytname[] =
 static const yytype_uint16 yytoknum[] =
 {
        0,   256,   257,   258,   259,   260,   261,   262,   263,   264,
-     265,   266,   267,   268,   269,   270,   271,   272,   273
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274
 };
 # endif
 
 /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
 static const yytype_uint8 yyr1[] =
 {
-       0,    19,    20,    21,    21,    22,    22,    22,    22,    22,
-      22,    22,    23,    23,    24,    24,    24
+       0,    20,    21,    22,    22,    23,    23,    23,    23,    23,
+      23,    23,    23,    24,    24,    25,    25,    25
 };
 
 /* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
 static const yytype_uint8 yyr2[] =
 {
        0,     2,     5,     2,     0,     5,     5,     5,     5,     5,
-       3,     5,     2,     0,     1,     2,     2
+       5,     3,     5,     2,     0,     1,     2,     2
 };
 
 /* YYDEFACT[STATE-NAME] -- Default rule to reduce with in state
@@ -490,34 +492,36 @@ static const yytype_uint8 yyr2[] =
 static const yytype_uint8 yydefact[] =
 {
        0,     0,     0,     0,     1,     4,     0,     0,     0,     0,
-       0,     0,     0,     2,     3,     0,     0,     0,     0,     0,
-       0,    13,    13,    13,    13,    13,    13,    10,    14,     0,
-       0,     0,    13,     0,     0,     0,     0,     0,    15,    16,
-       5,    12,     6,     7,     8,     9,    11
+       0,     0,     0,     0,     2,     3,     0,     0,     0,     0,
+       0,     0,     0,    14,    14,    14,    14,    14,    14,    14,
+      11,    15,     0,     0,     0,    14,     0,     0,     0,     0,
+       0,     0,    16,    17,     5,    13,     6,     7,     8,     9,
+      10,    12
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-      -1,     2,     6,    14,    31,    32
+      -1,     2,     6,    15,    34,    35
 };
 
 /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
    STATE-NUM.  */
-#define YYPACT_NINF -8
+#define YYPACT_NINF -9
 static const yytype_int8 yypact[] =
 {
-       1,     9,    13,     4,    -8,    -8,    -6,    18,    19,    20,
-      21,    23,    24,    -8,    -8,    25,    26,    27,    28,    29,
-      -4,    -5,    -5,    -5,    -5,    -5,    -5,    -8,    -8,    30,
-      31,    10,    -5,    16,    22,    32,    33,    34,    -8,    -8,
-      -8,    -8,    -8,    -8,    -8,    -8,    -8
+       2,    10,    14,     5,    -9,    -9,    -6,    20,    21,    22,
+      23,    25,    26,    27,    -9,    -9,    28,    29,    30,    31,
+      32,    33,    -4,    -5,    -5,    -5,    -5,    -5,    -5,    -5,
+      -9,    -9,    34,    35,    12,    -5,    19,    24,    36,    37,
+      38,    39,    -9,    -9,    -9,    -9,    -9,    -9,    -9,    -9,
+      -9,    -9
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -8,    -8,    -8,    -8,    -7,    -8
+      -9,    -9,    -9,    -9,    -8,    -9
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]].  What to do in state STATE-NUM.  If
@@ -527,33 +531,34 @@ static const yytype_int8 yypgoto[] =
 #define YYTABLE_NINF -1
 static const yytype_uint8 yytable[] =
 {
-      26,     7,     8,     9,    10,    11,    12,     1,    28,    29,
-      30,    13,     3,     4,    27,    33,    34,    35,    36,    37,
-       5,    15,    16,    17,    18,    41,    19,    20,    40,    21,
-      22,    23,    24,    25,    42,    38,    39,     0,     0,     0,
-      43,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      44,    45,    46
+      29,     7,     8,     9,    10,    11,    12,    13,     1,    31,
+      32,    33,    14,     3,     4,    30,    36,    37,    38,    39,
+      40,    41,     5,    16,    17,    18,    19,    45,    20,    21,
+      22,    44,    23,    24,    25,    26,    27,    28,    46,    42,
+      43,     0,     0,    47,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,    48,    49,    50,    51
 };
 
 static const yytype_int8 yycheck[] =
 {
-       4,     7,     8,     9,    10,    11,    12,     6,    13,    14,
-      15,    17,     3,     0,    18,    22,    23,    24,    25,    26,
-      16,     3,     3,     3,     3,    32,     3,     3,    18,     4,
-       4,     4,     4,     4,    18,     5,     5,    -1,    -1,    -1,
-      18,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      18,    18,    18
+       4,     7,     8,     9,    10,    11,    12,    13,     6,    14,
+      15,    16,    18,     3,     0,    19,    24,    25,    26,    27,
+      28,    29,    17,     3,     3,     3,     3,    35,     3,     3,
+       3,    19,     4,     4,     4,     4,     4,     4,    19,     5,
+       5,    -1,    -1,    19,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    19,    19,    19,    19
 };
 
 /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
    symbol of state STATE-NUM.  */
 static const yytype_uint8 yystos[] =
 {
-       0,     6,    20,     3,     0,    16,    21,     7,     8,     9,
-      10,    11,    12,    17,    22,     3,     3,     3,     3,     3,
-       3,     4,     4,     4,     4,     4,     4,    18,    13,    14,
-      15,    23,    24,    23,    23,    23,    23,    23,     5,     5,
-      18,    23,    18,    18,    18,    18,    18
+       0,     6,    21,     3,     0,    17,    22,     7,     8,     9,
+      10,    11,    12,    13,    18,    23,     3,     3,     3,     3,
+       3,     3,     3,     4,     4,     4,     4,     4,     4,     4,
+      19,    14,    15,    16,    24,    25,    24,    24,    24,    24,
+      24,    24,     5,     5,    19,    24,    19,    19,    19,    19,
+      19,    19
 };
 
 #define yyerrok		(yyerrstatus = 0)
@@ -1378,10 +1383,13 @@ yyreduce:
 /* Line 1464 of yacc.c  */
 #line 27 "formlang.y"
     {
+                printf("<!DOCTYPE html>\n");
+                printf("<html>\n<head>\n<title>%s</title>\n</head>\n<body>\n", (yyvsp[(2) - (5)].str));
                 printf("<form>\n");
                 printf("<!-- Form: %s -->\n", (yyvsp[(2) - (5)].str));  // $2 is STRING
                 printf("%s", (yyvsp[(4) - (5)].str));  // $4 is fields (str)
                 printf("</form>\n");
+                printf("</body>\n</html>");
                 free((yyvsp[(2) - (5)].str)); free((yyvsp[(4) - (5)].str));
           ;}
     break;
@@ -1389,7 +1397,7 @@ yyreduce:
   case 3:
 
 /* Line 1464 of yacc.c  */
-#line 35 "formlang.y"
+#line 38 "formlang.y"
     {
               char* result = malloc(strlen((yyvsp[(1) - (2)].str)) + strlen((yyvsp[(2) - (2)].str)) + 1);  // $1 and $2 are strings
               strcpy(result, (yyvsp[(1) - (2)].str)); strcat(result, (yyvsp[(2) - (2)].str));
@@ -1400,19 +1408,19 @@ yyreduce:
   case 4:
 
 /* Line 1464 of yacc.c  */
-#line 40 "formlang.y"
+#line 43 "formlang.y"
     { (yyval.str) = strdup(""); ;}
     break;
 
   case 5:
 
 /* Line 1464 of yacc.c  */
-#line 42 "formlang.y"
+#line 45 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"text\" id=\"%s\" name=\"%s\" %s><br>\n",
                     (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
@@ -1421,12 +1429,12 @@ yyreduce:
   case 6:
 
 /* Line 1464 of yacc.c  */
-#line 51 "formlang.y"
+#line 54 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"email\" id=\"%s\" name=\"%s\" %s><br>\n",
                     (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
@@ -1435,12 +1443,12 @@ yyreduce:
   case 7:
 
 /* Line 1464 of yacc.c  */
-#line 59 "formlang.y"
+#line 62 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"password\" id=\"%s\" name=\"%s\" %s><br>\n",
                     (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
@@ -1449,12 +1457,12 @@ yyreduce:
   case 8:
 
 /* Line 1464 of yacc.c  */
-#line 67 "formlang.y"
+#line 70 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
                     "<label for=\"%s\">%s</label>\n"
-                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s>\n",
+                    "<input type=\"number\" id=\"%s\" name=\"%s\" %s><br>\n",
                     (yyvsp[(3) - (5)].str), (yyvsp[(2) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
@@ -1463,11 +1471,11 @@ yyreduce:
   case 9:
 
 /* Line 1464 of yacc.c  */
-#line 75 "formlang.y"
+#line 78 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
-                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label>\n",
+                    "<label><input type=\"checkbox\" name=\"%s\" %s> %s</label><br>\n",
                     (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
@@ -1476,7 +1484,20 @@ yyreduce:
   case 10:
 
 /* Line 1464 of yacc.c  */
-#line 82 "formlang.y"
+#line 86 "formlang.y"
+    {
+            char buf[1024];
+            snprintf(buf, sizeof(buf),
+                "<label><input type=\"radio\" name=\"%s\" %s> %s</label><br>\n",
+                (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
+            (yyval.str) = strdup(buf);
+         ;}
+    break;
+
+  case 11:
+
+/* Line 1464 of yacc.c  */
+#line 94 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
@@ -1485,22 +1506,22 @@ yyreduce:
           ;}
     break;
 
-  case 11:
+  case 12:
 
 /* Line 1464 of yacc.c  */
-#line 88 "formlang.y"
+#line 100 "formlang.y"
     {
                 char buf[1024];
                 snprintf(buf, sizeof(buf),
-                    "<button type=\"submit\" name=\"%s\" %s>%s</button>\n", (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
+                    "<button type=\"submit\" name=\"%s\" %s>%s</button><br>\n", (yyvsp[(3) - (5)].str), (yyvsp[(4) - (5)].str), (yyvsp[(2) - (5)].str));
                 (yyval.str) = strdup(buf);  // $$ is a string containing the HTML
           ;}
     break;
 
-  case 12:
+  case 13:
 
 /* Line 1464 of yacc.c  */
-#line 95 "formlang.y"
+#line 107 "formlang.y"
     {
                 char* result = malloc(strlen((yyvsp[(1) - (2)].str)) + strlen((yyvsp[(2) - (2)].str)) + 2);  // $1 and $2 are strings
                 strcpy(result, (yyvsp[(1) - (2)].str)); strcat(result, " "); strcat(result, (yyvsp[(2) - (2)].str));
@@ -1508,24 +1529,24 @@ yyreduce:
              ;}
     break;
 
-  case 13:
-
-/* Line 1464 of yacc.c  */
-#line 100 "formlang.y"
-    { (yyval.str) = strdup(""); ;}
-    break;
-
   case 14:
 
 /* Line 1464 of yacc.c  */
-#line 102 "formlang.y"
-    { (yyval.str) = strdup("required"); ;}
+#line 112 "formlang.y"
+    { (yyval.str) = strdup(""); ;}
     break;
 
   case 15:
 
 /* Line 1464 of yacc.c  */
-#line 103 "formlang.y"
+#line 114 "formlang.y"
+    { (yyval.str) = strdup("required"); ;}
+    break;
+
+  case 16:
+
+/* Line 1464 of yacc.c  */
+#line 115 "formlang.y"
     {
                 char buffer[32];
                 sprintf(buffer, "min=\"%d\"", (yyvsp[(2) - (2)].num));  // $2 is NUM (NUMBER_VAL)
@@ -1533,10 +1554,10 @@ yyreduce:
               ;}
     break;
 
-  case 16:
+  case 17:
 
 /* Line 1464 of yacc.c  */
-#line 108 "formlang.y"
+#line 120 "formlang.y"
     {
                 char buffer[32];
                 sprintf(buffer, "max=\"%d\"", (yyvsp[(2) - (2)].num));  // $2 is NUM (NUMBER_VAL)
@@ -1547,7 +1568,7 @@ yyreduce:
 
 
 /* Line 1464 of yacc.c  */
-#line 1551 "formlang.tab.c"
+#line 1572 "formlang.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -1759,7 +1780,7 @@ yyreturn:
 
 
 /* Line 1684 of yacc.c  */
-#line 114 "formlang.y"
+#line 126 "formlang.y"
 
 
 void yyerror(const char *s) {

@@ -1,0 +1,13 @@
+form "Advanced User Profile" {
+    // Personal Info
+
+    /* Helo */
+    text "Full Legal Name" legal_name required;
+    email "Primary Email" primary_email required;
+    password "Account Password" pwd required min=12;
+    number "Age" user_age min=13 max=120 required;
+    checkbox "Accept Terms" accept_terms required;
+    radio "Male" gender required;
+    radio "Female" gender required;
+    submit "Register" register_btn required;
+}
