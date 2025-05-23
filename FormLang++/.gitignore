@@ -1,0 +1,22 @@
+# FormLang++ .gitignore
+
+# Ignore build artifacts
+build/
+*.exe
+lex.yy.c
+formlang.tab.c
+formlang.tab.h
+
+# Ignore test inputs and outputs
+input/
+output/
+
+# Keep example inputs and outputs directories but not their contents
+!input/
+!output/
+input/*
+output/*
+
+# Exception: Keep these example files to show usage
+!input/example.fml
+!output/README.md

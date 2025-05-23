@@ -18,13 +18,24 @@ FormLang++ is a domain-specific language (DSL) and toolchain for defining comple
 
 ## About
 
-FormLang++ streamlines the creation of HTML forms by letting users write concise, readable specifications. The project consists of a lexer (Flex) and parser (Bison) that translate `.txt` form definitions into HTML. It supports common field types, constraints, and comments, making it ideal for rapid prototyping and automation of form generation.
+FormLang++ streamlines the creation of HTML forms by letting users write concise, readable specifications. The project consists of a lexer (Flex) and parser (Bison) that translate `.fml` form definitions into HTML. It supports common field types, constraints, and comments, making it ideal for rapid prototyping and automation of form generation.
 
 ## Features
 
 - **Simple DSL** for form definitions
-- Supports text, email, password, number, checkbox, and submit fields
-- Field constraints: `required`, `min`, `max`
+- Supports a variety of field types:
+  - text
+  - textarea
+  - email
+  - password
+  - number
+  - date
+  - checkbox
+  - radio (with option blocks)
+  - dropdown
+  - file
+  - submit
+- Field constraints with flexible whitespace: `required`, `min = value`, `max = value`, etc.
 - Multi-line and single-line comments
 - Generates accessible and standards-compliant HTML
 - Extensible for new field types and constraints
@@ -33,15 +44,24 @@ FormLang++ streamlines the creation of HTML forms by letting users write concise
 
 ```
 FormLang++/
-├── formlang.l         # Flex lexer definition
-├── formlang.y         # Bison parser definition
-├── formlang.tab.c     # Generated parser C code
-├── formlang.tab.h     # Generated parser header
-├── lex.yy.c           # Generated lexer C code
-├── formlang.exe       # Compiled executable (Windows)
-├── input.txt          # Example input form definition
-├── output.html        # Generated HTML output
-├── Readme.md          # Project documentation
+├── src/              # Main source code
+│   ├── formlang.l    # Flex lexer definition
+│   └── formlang.y    # Bison parser definition
+├── build/            # Generated code
+│   ├── lex.yy.c      # Generated lexer code
+│   ├── formlang.tab.c # Generated parser code
+│   └── formlang.tab.h # Generated parser header
+├── input/            # Input form definitions
+│   ├── example.fml   # Example input form
+│   ├── radio.fml     # Radio button example
+│   ├── profile.fml   # Complex profile form example
+│   └── whitespace.fml # Whitespace flexibility example
+├── output/           # Generated HTML outputs
+├── backup/           # Backup versions
+├── new/              # Alternative implementations
+├── Makefile          # Build and test automation
+├── formlang.exe      # Compiled executable
+└── ebnf.txt          # Language specification in EBNF
 ```
 
 ## Getting Started
@@ -51,134 +71,148 @@ FormLang++/
 - **Flex** (lexical analyzer generator)
 - **Bison** (parser generator)
 - **GCC** or compatible C compiler
-- Unix-like environment (Linux, macOS, or WSL recommended)
+- Windows CMD or Unix-like environment (Linux, macOS)
 
-### Installation & Build
+### Installation
 
-1. Clone the repository and enter the project directory.
-2. Generate the lexer and parser:
+1. Clone the repository:
 
-```bash
-flex formlang.l
-bison -d formlang.y
-gcc -o formlang++ formlang.tab.c lex.yy.c -lfl
-```
+   ```
+   git clone https://github.com/it23400986/formlang.git
+   cd FormLang++
+   ```
 
-Prepare your form definition in input.txt (see Example).
-
-Run the compiler:
-
-```bash
-./formlang++ < input.txt > output.html
-```
-
-The resulting HTML will be in `output.html`.
+2. Build the project:
+   ```
+   make all
+   ```
 
 ## Usage
 
-1. **Write your form definition** in `input.txt` using the FormLang++ syntax.
-2. **Compile** it as shown above.
-3. **Use the generated HTML** in your web project.
+1. Write your form definition in a `.fml` file:
+
+   ```
+   form "Contact Form" {
+       text "Name" username required;
+       email "Email Address" email required;
+       textarea "Message" message rows=5 cols=40;
+       checkbox "Subscribe to newsletter" subscribe;
+       submit "Send Message";
+   }
+   ```
+
+2. Compile your form to HTML:
+
+   ```
+   ./formlang < input/yourform.fml > output/yourform.html
+   ```
+
+3. Use the generated HTML in your web project.
+
+### Makefile Commands
+
+- `make all` - Build the main compiler
+- `make new` - Build alternative implementation
+- `make clean` - Clean build files
+- `make run` - Run compiler with radio form example
+- `make run-profile` - Run compiler with profile form example
+- `make run-whitespace` - Run compiler with whitespace form example
+- `make test-all` - Run compiler with all examples
+- `make structure` - Display project structure information
 
 ## Language Reference
+
+### Basic Structure
+
+```
+form "Title" {
+    // form fields go here
+}
+```
 
 ### Field Types
 
 - `text "Label" identifier [constraints];`
+- `textarea "Label" identifier [constraints];`
 - `email "Label" identifier [constraints];`
 - `password "Label" identifier [constraints];`
 - `number "Label" identifier [constraints];`
+- `date "Label" identifier [constraints];`
 - `checkbox "Label" identifier [constraints];`
-- `submit "Label" [identifier constraints];`
+- `radio "Label" identifier [constraints] { options };`
+- `dropdown "Label" identifier [constraints];`
+- `file "Label" identifier [constraints];`
+- `submit "Button Text";`
+
+### Radio Button Options
+
+```
+radio "Preferred Contact" contact {
+    option "Email" email checked;
+    option "Phone" phone;
+    option "Mail" mail;
+}
+```
 
 ### Constraints
 
-- `required` - Field must be filled
-- `min=number` - Minimum value (for numbers, or minimum length for passwords)
-- `max=number` - Maximum value (for numbers, or maximum length for passwords)
+- `required` - Field is required
+- `min = value` - Minimum value (for number) or length (for text)
+- `max = value` - Maximum value (for number) or length (for text)
+- `pattern = "regex"` - Regular expression pattern
+- `rows = value` - Number of rows (for textarea)
+- `cols = value` - Number of columns (for textarea)
+- `checked` - Default checked state (for checkbox/radio)
+- `options = "Option1, Option2, Option3"` - Options for dropdown
+- `accept = ".pdf,.doc,.docx"` - Accepted file types
 
 ### Comments
 
-- Block: `/* ... */`
-- Line: `// ...`
+```
+// Single-line comment
 
-### Form Structure
-
-A form starts with:
-
-form "Form Title" {
-...fields...
-}
+/*
+  Multi-line
+  comment
+*/
+```
 
 ## Example
 
-**input.txt**
-
-```formlang++
-form "Advanced User Profile" {
-    /* Personal Info Section */
-    text "Full Legal Name" legal_name required;
-    text "Preferred Nickname" nickname;
-    email "Primary Email" primary_email required;
-    email "Secondary Email" secondary_email;
-
-    /* Security Section */
-    password "Account Password" pwd required min=12;
-    password "Password Hint" hint_password;
-
-    /* Demographic Info */
-    number "Age" user_age min=13 max=120 required;
-    number "Height (cm)" height_cm min=50 max=250;
-    number "Weight (kg)" weight_kg min=30;
-
-    /* Preferences */
-    checkbox "Enable Two-Factor Auth" enable_2fa required;
-    checkbox "Subscribe to Newsletter" newsletter;
-    checkbox "Accept Cookies" cookies;
-
-    /* Complex Inputs */
-    text "Special Characters: !@#$%^&*()" special_chars;
-    number "Large Number Test" big_num max=9999999999;
-    email "Long Email Test" very_long_email_field_name required;
-
-    /* Multiple Submits */
-    submit "Save Draft";
-    submit "Final Submission" final_submit required;
+```
+form "Contact Form" {
+    text "Full Name" name required;
+    email "Email Address" email required;
+    radio "Contact Method" contact_method required {
+        option "Email" email checked;
+        option "Phone" phone;
+        option "Mail" mail;
+    }
+    textarea "Message" message rows=5 cols=40 required;
+    checkbox "Subscribe to newsletter" subscribe;
+    submit "Send Message";
 }
 ```
 
-**output.html (excerpt)**
-
-```
-<label for="legal_name">Full Legal Name</label>
-<input type="text" id="legal_name" name="legal_name" required >
-...
-<button type="submit">Save Draft</button>
-<button type="submit" name="final_submit" required >Final Submission</button>
-
-<form>
-<!-- Form: Advanced User Profile -->
-</form>
-```
-
-#### Extending FormLang++
+## Extending FormLang++
 
 To add new field types or constraints:
 
-- Edit formlang.l to add new tokens.
+1. Update the lexer (`src/formlang.l`) to recognize new tokens
+2. Update the parser (`src/formlang.y`) to handle new grammar rules
+3. Add appropriate HTML generation for new fields/constraints
+4. Update the language documentation and EBNF specification
 
-- Update formlang.y to handle new grammar rules and code generation.
+## Contributing
 
-- Regenerate the parser and lexer, then rebuild.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-#### Contributing
+## License
 
-Pull requests are welcome! For major changes, please open an issue first to discuss your ideas. Make sure to update tests and documentation as appropriate.
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-#### License
+## Contact
 
-This project is licensed under the MIT License.
+Your Name - your.email@example.com
 
-#### Contact
-
-For questions, suggestions, or contributions, please open an issue or contact it23400986@my.sliit.lk.
+Project Link: [https://github.com/yourusername/formlang-plus-plus](https://github.com/yourusername/formlang-plus-plus)

@@ -1,0 +1,42 @@
+form           = "form", string, "{", fields, "}" ;
+
+fields         = { field }* ;
+
+field          = text_field | textarea_field | email_field | password_field
+               | number_field | date_field | checkbox_field | radio_field
+               | dropdown_field | file_field | submit_field ;
+
+text_field     = "text", string, identifier, [ constraints ], ";" ;
+textarea_field = "textarea", string, identifier, [ constraints ], ";" ;
+email_field    = "email", string, identifier, [ constraints ], ";" ;
+password_field = "password", string, identifier, [ constraints ], ";" ;
+number_field   = "number", string, identifier, [ constraints ], ";" ;
+date_field     = "date", string, identifier, [ constraints ], ";" ;
+checkbox_field = "checkbox", string, identifier, [ constraints ], ";" ;
+radio_field    = "radio", string, identifier, [ constraints ], [ radio_block ], ";" ;
+radio_block    = "{", { radio_option }*, "}" ;
+radio_option   = "option", string, identifier, [ constraints ], ";" ;
+dropdown_field = "dropdown", string, identifier, [ constraints ], ";" ;
+file_field     = "file", string, identifier, [ constraints ], ";" ;
+submit_field   = "submit", string, ";" ;
+
+constraints    = { constraint }+ ;
+constraint     = "required"
+               | ( "pattern", [ space ], "=", [ space ], string )
+               | ( "default", [ space ], "=", [ space ], string )
+               | ( "rows", [ space ], "=", [ space ], number )
+               | ( "cols", [ space ], "=", [ space ], number )
+               | ( "min", [ space ], "=", [ space ], (number | date_string) )
+               | ( "max", [ space ], "=", [ space ], (number | date_string) )
+               | ( "accept", [ space ], "=", [ space ], string )
+               | ( "options", [ space ], "=", [ space ], string )
+               | "checked" ;
+
+space          = { " " | "\t" }+ ;
+string         = '"', character, { character }*, '"', [ space ] ;
+identifier     = letter, { letter | digit | "_" }* ;
+number         = [ space ], digit, { digit }*, [ space ] ;
+date_string    = '"', digit, digit, digit, digit, "-", digit, digit, "-", digit, digit, '"' ;
+character      = ? any visible character except newline and " ? ;
+letter         = "a" | "b" | ... | "Z" ;
+digit          = "0" | "1" | ... | "9" ;

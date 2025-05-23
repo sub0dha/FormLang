@@ -1,2 +1,14 @@
 Data-Types-in-C-and-Java-A-Comparative-Analysis.pptx
 repomix-output.txt
+PP Viva Schedule.xlsx
+PP FormLang++ it23400986.docx
+
+# FormLang++ specific ignores
+FormLang++/input/
+FormLang++/output/
+FormLang++/build/
+FormLang++/new/
+FormLang++/*.exe
+FormLang++/lex.yy.c
+FormLang++/formlang.tab.c
+FormLang++/formlang.tab.h
