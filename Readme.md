@@ -1,6 +1,6 @@
-# FormLang++
+# FormLang
 
-FormLang++ is a domain-specific language (DSL) and toolchain for defining complex HTML forms using a simple, readable syntax. It allows users to describe form structure, fields, and constraints in a custom language, which is then compiled to standard HTML.
+FormLang is a domain-specific language (DSL) and toolchain for defining complex HTML forms using a simple, readable syntax. It allows users to describe form structure, fields, and constraints in a custom language, which is then compiled to standard HTML.
 
 ## Table of Contents
 
@@ -11,14 +11,14 @@ FormLang++ is a domain-specific language (DSL) and toolchain for defining comple
 - [Usage](#usage)
 - [Language Reference](#language-reference)
 - [Example](#example)
-- [Extending FormLang++](#extending-formlang)
+- [Extending FormLang](#extending-formlang)
 - [Contributing](#contributing)
 - [License](#license)
 - [Contact](#contact)
 
 ## About
 
-FormLang++ streamlines the creation of HTML forms by letting users write concise, readable specifications. The project consists of a lexer (Flex) and parser (Bison) that translate `.txt` form definitions into HTML. It supports common field types, constraints, and comments, making it ideal for rapid prototyping and automation of form generation.
+FormLang streamlines the creation of HTML forms by letting users write concise, readable specifications. The project consists of a lexer (Flex) and parser (Bison) that translate `.txt` form definitions into HTML. It supports common field types, constraints, and comments, making it ideal for rapid prototyping and automation of form generation.
 
 ## Features
 
@@ -32,7 +32,7 @@ FormLang++ streamlines the creation of HTML forms by letting users write concise
 ## Directory Structure
 
 ```
-FormLang++/
+FormLang/
 ├── formlang.l         # Flex lexer definition
 ├── formlang.y         # Bison parser definition
 ├── formlang.tab.c     # Generated parser C code
@@ -41,7 +41,7 @@ FormLang++/
 ├── formlang.exe       # Compiled executable (Windows)
 ├── input.txt          # Example input form definition
 ├── output.html        # Generated HTML output
-├── FormLang++ Readme.md #
+├── FormLang Readme.md #
 Readme.md          # Project documentation
 ```
 
@@ -62,7 +62,7 @@ Readme.md          # Project documentation
 ```bash
 flex formlang.l
 bison -d formlang.y
-gcc -o formlang++ formlang.tab.c lex.yy.c
+gcc -o FormLang formlang.tab.c lex.yy.c
 ```
 
 Prepare your form definition in input.txt (see Example).
@@ -70,14 +70,14 @@ Prepare your form definition in input.txt (see Example).
 Run the compiler:
 
 ```bash
-formlang++ < input.txt > output.html
+FormLang < input.txt > output.html
 ```
 
 The resulting HTML will be in `output.html`.
 
 ## Usage
 
-1. **Write your form definition** in `input.txt` using the FormLang++ syntax.
+1. **Write your form definition** in `input.txt` using the FormLang syntax.
 2. **Compile** it as shown above.
 3. **Use the generated HTML** in your web project.
 
@@ -115,7 +115,7 @@ form "Form Title" {
 
 **input.txt**
 
-```formlang++
+```FormLang
 form "Advanced User Profile" {
     /* Personal Info Section */
     text "Full Legal Name" legal_name required;
@@ -186,7 +186,7 @@ form "Advanced User Profile" {
 
 ```
 
-## Extending FormLang++
+## Extending FormLang
 
 To add new field types or constraints:
 
